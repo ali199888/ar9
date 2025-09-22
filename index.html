@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدل شهر - واقعیت افزوده</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding: 20px;
+            background: #f0f0f0;
+            margin: 0;
+        }
+        .container {
+            max-width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .ar-button {
+            display: block;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏙️ مدل شهر</h1>
+        <p>نمایش در واقعیت افزوده</p>
+        
+        <div id="status" class="status">در حال بررسی...</div>
+        
+        <a id="arLink" class="ar-button" style="display: none;">
+            🚀 مشاهده در واقعیت افزوده
+        </a>
+        
+        <div style="text-align: right; margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+            <h3>📋 راهنما:</h3>
+            <ol style="padding-right: 20px;">
+                <li>روی دکمه بالا کلیک کنید</li>
+                <li>اجازه دسترسی به دوربین بدهید</li>
+                <li>مدل را در محیط قرار دهید</li>
+                <li>با دو انگشت بزرگ/کوچک کنید</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        // آدرس فایل مدل - در همان مسیر index.html
+        const modelUrl = window.location.origin + '/model.glb';
+        const statusDiv = document.getElementById('status');
+        const arLink = document.getElementById('arLink');
+
+        // بررسی وجود فایل
+        fetch(modelUrl)
+            .then(response => {
+                if (response.ok) {
+                    statusDiv.innerHTML = '✅ فایل model.glb پیدا شد';
+                    statusDiv.style.background = '#d4edda';
+                    statusDiv.style.color = '#155724';
+                    
+                    // ساخت لینک AR
+                    arLink.href = `intent://arvr.google.com/scene-viewer/1.0?file=${modelUrl}&mode=ar_only#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;end;`;
+                    arLink.style.display = 'block';
+                } else {
+                    statusDiv.innerHTML = '❌ فایل model.glb پیدا نشد';
+                    statusDiv.style.background = '#f8d7da';
+                    statusDiv.style.color = '#721c24';
+                    arLink.style.display = 'none';
+                }
+            })
+            .catch(error => {
+                statusDiv.innerHTML = '❌ خطا در اتصال به سرور';
+                statusDiv.style.background = '#f8d7da';
+                statusDiv.style.color = '#721c24';
+            });
+    </script>
+</body>
+</html>
